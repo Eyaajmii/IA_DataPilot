@@ -5,12 +5,12 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from core.config import settings
-from core.deps import CurrentUser
-from core.security import create_access_token, hash_password, verify_password
-from db.session import get_db
-from models.user import User
-from schemas.user import Token, UserCreate, UserLogin, UserRead
+from app.core.config import settings
+from app.core.deps import CurrentUser
+from app.core.security import create_access_token, hash_password, verify_password
+from app.db.session import get_db
+from app.models.user import User
+from app.schemas.user import Token, UserCreate, UserLogin, UserRead
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -74,7 +74,7 @@ def login(payload: UserLogin, db: Annotated[Session, Depends(get_db)]) -> Token:
     return Token(
         access_token=access_token,
         token_type="bearer",
-        expires_in=settings.access_token_expire_minutes * 60,
+        expires_in=settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60,
     )
 
 

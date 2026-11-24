@@ -2,7 +2,7 @@ import uuid
 from sqlalchemy import *
 from sqlalchemy.orm import*
 from datetime import datetime, timezone
-from db.base import Base
+from app.db.base import Base
 
 
 class User(Base):
