@@ -3,7 +3,6 @@ from typing import Literal
 from uuid import UUID
 
 from pydantic import (
-    AliasChoices,
     BaseModel,
     ConfigDict,
     EmailStr,
@@ -30,6 +29,10 @@ class UserLogin(BaseModel):
     password: str
 
 
+class UserDelete(BaseModel):
+    password: str
+
+
 class UserRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -37,7 +40,7 @@ class UserRead(BaseModel):
     email: EmailStr
     full_name: str
     role: Literal["user", "admin"]
-    is_active: bool = Field(validation_alias=AliasChoices("is_active", "isActive"))
+    isActive: bool
     created_at: datetime
 
 

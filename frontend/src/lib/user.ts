@@ -1,25 +1,22 @@
-export type User = {
+export type Role = "user" | "admin";
+
+export interface User {
   id: string;
   email: string;
-  full_name: string | null;
-  is_active: boolean;
-  role: string;
+  full_name: string;
+  role: Role;
+  isActive: boolean;
   created_at: string;
-};
+}
 
-export type TokenResponse = {
+export interface RegisterPayload {
+  full_name: string;
+  email: string;
+  password: string;
+}
+
+export interface Token {
   access_token: string;
   token_type: string;
   expires_in: number;
-};
-
-export type RegisterPayload = {
-  email: string;
-  hashed_password: string;
-  full_name?: string;
-};
-
-export type LoginPayload = {
-  email: string;
-  hashed_password: string;
-};
+}
