@@ -43,14 +43,66 @@ def _missing(df: pd.DataFrame, kinds: dict[str, str]) -> list[dict]:
 
 
 def _duplicates(df: pd.DataFrame) -> dict:
-    mask = df.duplicated(keep="first")
-    count = int(mask.sum())
-    # numéros de ligne (1 = première ligne de données)
-    examples = [int(i) + 1 for i in df.index[mask][:10]]
+    # Réinitialiser l'index pour obtenir les vrais numéros
+    # de lignes du fichier (la première ligne de données = 1).
+    data = df.reset_index(drop=True)
+
+    # Lignes répétées, première occurrence comprise.
+    all_duplicate_mask = data.duplicated(keep=False)
+
+    # Lignes supplémentaires considérées comme doublons.
+    duplicate_mask = data.duplicated(keep="first")
+
+    count = int(duplicate_mask.sum())
+
+    # Numéros des lignes supplémentaires uniquement,
+    # pour conserver le comportement actuel.
+    examples = [
+        int(i) + 1
+        for i in data.index[duplicate_mask][:10]
+    ]
+
+    groups = []
+
+    duplicate_data = data[all_duplicate_mask]
+
+    if not duplicate_data.empty:
+        for _, group in duplicate_data.groupby(
+            list(data.columns),
+            dropna=False,
+            sort=False
+        ):
+            # Numéros de toutes les lignes du groupe,
+            # y compris la première occurrence.
+            row_numbers = [
+                int(i) + 1
+                for i in group.index
+            ]
+
+            # Valeurs communes aux lignes du groupe.
+            first_row = group.iloc[0]
+
+            values = {}
+            for column, value in first_row.items():
+                if pd.isna(value):
+                    values[str(column)] = None
+                elif hasattr(value, "isoformat"):
+                    values[str(column)] = value.isoformat()
+                elif hasattr(value, "item"):
+                    values[str(column)] = value.item()
+                else:
+                    values[str(column)] = value
+
+            groups.append({
+                "rows": row_numbers,
+                "values": values,
+            })
+
     return {
         "count": count,
-        "pct": _f(count / len(df) * 100, 2) if len(df) else 0.0,
+        "pct": _f(count / len(data) * 100, 2) if len(data) else 0.0,
         "example_rows": examples,
+        "groups": groups,
     }
 
 

@@ -47,7 +47,7 @@ export default function Topbar({ onMenu }: Props) {
       </div>
 
       <div className="topbar-actions">
-        <LanguageSwitcher />
+        {/* <LanguageSwitcher /> */}
         <span className="topbar-user" title={user?.email}>
           <span className="avatar avatar-sm">{initials}</span>
           <span className="topbar-user-name">{user?.full_name}</span>

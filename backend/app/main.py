@@ -5,6 +5,8 @@ from app.core.config import settings
 from app.api.routes import auth
 from app.api.routes import datasets
 from app.api.routes import profiling
+from app.api.routes import cleaning
+
 app = FastAPI(title=settings.APP_NAME)
 
 app.add_middleware(
@@ -24,3 +26,4 @@ def health():
 app.include_router(auth.router, tags=["Auth"])
 app.include_router(datasets.router)
 app.include_router(profiling.router)
+app.include_router(cleaning.router)

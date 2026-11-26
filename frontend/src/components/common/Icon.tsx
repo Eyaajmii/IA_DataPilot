@@ -24,7 +24,8 @@ export type IconName =
   | "arrowRight"
   | "send"
   | "refresh"
-  |"table";
+  |"table"
+  | "broom";
 
 const paths: Record<IconName, ReactNode> = {
   dashboard: (
@@ -186,6 +187,15 @@ const paths: Record<IconName, ReactNode> = {
       <path d="M3 15h18" />
       <path d="M9 4v16" />
       <path d="M15 4v16" />
+    </>
+  ),
+  broom: (
+    <>
+      <path d="m19 5-7 7" />
+      <path d="m9.5 9.5 5 5" />
+      <path d="M9.5 9.5 4 15l5 5 5.5-5.5" />
+      <path d="m6.5 17.5 1.5-1.5" />
+      <path d="m8.5 19.5 1.5-1.5" />
     </>
   ),
 };

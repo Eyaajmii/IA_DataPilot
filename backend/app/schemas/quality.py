@@ -1,3 +1,5 @@
+from typing import Any
+
 from pydantic import BaseModel
 
 
@@ -19,11 +21,14 @@ class MissingItem(BaseModel):
     count: int
     pct: float | None
 
-
+class DuplicateGroup(BaseModel):
+    rows: list[int]
+    values: dict[str, Any]
 class DuplicatesInfo(BaseModel):
     count: int
     pct: float | None
     example_rows: list[int]
+    groups: list[DuplicateGroup]
 
 
 class OutlierItem(BaseModel):

@@ -35,3 +35,6 @@ class LocalStorage(StorageBackend):
         if not folder.exists():
             return 0
         return sum(f.stat().st_size for f in folder.rglob("*") if f.is_file())
+    
+    def delete(self, key: str) -> None:
+        self._path(key).unlink(missing_ok=True)

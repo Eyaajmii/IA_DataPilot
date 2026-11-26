@@ -11,7 +11,17 @@ export interface QualityOverview {
 }
 
 export interface MissingItem { column: string; kind: string; count: number; pct: number | null }
-export interface DuplicatesInfo { count: number; pct: number | null; example_rows: number[] }
+export interface DuplicateGroup {
+  rows: number[];
+  values: Record<string, unknown>;
+}
+
+export interface DuplicatesInfo {
+  count: number;
+  pct: number | null;
+  example_rows: number[];
+  groups: DuplicateGroup[];
+}
 export interface OutlierItem {
   column: string; count: number; pct: number | null;
   lower_bound: number | null; upper_bound: number | null;
