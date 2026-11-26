@@ -2,6 +2,10 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
+from app.api.routes import auth
+from app.api.routes import datasets
+from app.api.routes import profiling
+from app.api.routes import cleaning
 
 app = FastAPI(title=settings.APP_NAME)
 
@@ -19,6 +23,7 @@ def health():
     return {"status": "ok"}
 
 
-# Plus tard, une ligne par route :
-# from app.api.routes import auth
-# app.include_router(auth.router, prefix="/auth", tags=["Auth"])
+app.include_router(auth.router, tags=["Auth"])
+app.include_router(datasets.router)
+app.include_router(profiling.router)
+app.include_router(cleaning.router)
