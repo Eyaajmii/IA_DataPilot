@@ -11,9 +11,10 @@ app = FastAPI(title=settings.APP_NAME)
 
 app.add_middleware(
     CORSMiddleware,
-   allow_origins=[
+    allow_origins=[
         "http://localhost:5173",
-        "https://ai-datapilot.vercel.app"
+        "https://ia-data-pilot.vercel.app",
+        "https://ia-data-pilot-mtg40gaxt-eya1.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
