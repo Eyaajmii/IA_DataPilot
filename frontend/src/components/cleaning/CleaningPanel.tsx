@@ -298,9 +298,7 @@ export default function CleaningPanel({
                   className="suggestion"
                   key={`${suggestion.operation}-${index}`}
                 >
-                  <span className="suggestion-icon" aria-hidden="true">
-                    ✨
-                  </span>
+                
 
                   <div className="suggestion-body">
                     <strong>{suggestion.title}</strong>

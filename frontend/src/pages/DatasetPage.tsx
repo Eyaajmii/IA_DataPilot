@@ -9,7 +9,7 @@ import Loader from "../components/common/Loader";
 
 import QualityReport from "../components/quality/QualityReport";
 import CleaningPanel from "../components/cleaning/CleaningPanel";
-import ChangeLog from "../components/cleaning/ChangeLog";
+//import ChangeLog from "../components/cleaning/ChangeLog";
 
 import { extractError, isNotFound } from "../lib/errors";
 import { formatDate, formatNumber, formatBytes } from "../lib/format";
@@ -252,7 +252,7 @@ export default function DatasetPage() {
       onChanged={load}
     />
 
-    <ChangeLog entries={log} />
+    {/*<ChangeLog entries={log} />*/}
   </div>
 )}
 
