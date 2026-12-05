@@ -45,7 +45,7 @@ export default function DatasetPage() {
 
   const [dataset, setDataset] = useState<Dataset | null>(null);
   const [preview, setPreview] = useState<DatasetPreview | null>(null);
-  const [log, setLog] = useState<CleaningLog[]>([]);
+  const [, setLog] = useState<CleaningLog[]>([]);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
