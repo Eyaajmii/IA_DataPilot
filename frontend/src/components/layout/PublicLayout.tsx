@@ -8,7 +8,7 @@ export default function PublicLayout() {
   const { t } = useTranslation();
   const { user } = useAuth();
   //const language = i18n.resolvedLanguage?.split("-")[0] ?? "fr";
-  const apiBase = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
+  const apiBase = import.meta.env.API_URL ?? "http://localhost:8000";
 
   return (
     <div className="site">
