@@ -15,9 +15,14 @@ interface Props {
 export default function ClusteringPanel({ datasetId, columns }: Props) {
   const { t, i18n } = useTranslation();
   const numeric = useMemo(
-    () => columns.filter((c) => c.kind === "numeric"),
-    [columns]
-  );
+  () =>
+    columns.filter(
+      (c) =>
+        c.kind === "numeric" &&
+        c.name.toLowerCase() !== "telephone"
+    ),
+  [columns]
+ );
 
   const [selected, setSelected] = useState<string[]>([]);
   const [k, setK] = useState(""); // vide = automatique
