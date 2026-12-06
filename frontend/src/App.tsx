@@ -12,6 +12,8 @@ import { useEffect } from "react";
 import PublicRoute from "./routes/PublicRoute";
 import AppLayout from "./components/layout/AppLayout";
 import DatasetsPage from "./pages/DatasetsPage";
+import PublicLayout from "./components/layout/PublicLayout";
+import LandingPage from "./pages/AccueilPage";
 function ScrollToTop() {
   const location = useLocation();
   useEffect(() => {
@@ -24,9 +26,9 @@ export default function App() {
     <>
     <ScrollToTop />
     <Routes>
-      {/*<Route element={<PublicLayout />}>
+      <Route element={<PublicLayout />}>
           <Route path="/" element={<LandingPage />} />
-      </Route>*/}
+      </Route>
       <Route element={<PublicRoute />}>
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />

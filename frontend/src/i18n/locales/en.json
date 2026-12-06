@@ -502,7 +502,10 @@
     "month": "Month",
     "applySuggestion": "Apply",
     "error": "Unable to generate this chart.",
-    "noData": "This chart contains no data."
+    "noData": "This chart contains no data.",
+    "q1": "Q1",
+    "q3": "Q3",
+    "outliers": "Outliers"
   },
   "ml": {
     "title": "Machine learning",
@@ -568,7 +571,24 @@
     "viewResult": "View result",
     "scale": "Standardize features",
     "finished": "Analysis complete.",
-    "analysisDeleted": "Analysis deleted."
+    "analysisDeleted": "Analysis deleted.",
+    "rows": "Rows analysed",
+    "quality": {
+      "strong": "Strong structure",
+      "reasonable": "Reasonable structure",
+      "weak": "Weak structure",
+      "poor": "Unconvincing clusters",
+      "n/a": "Not computable"
+    },
+    "scoresTitle": "Silhouette score by number of clusters",
+    "sizesTitle": "Cluster sizes",
+    "distinctive": "Distinctive features",
+    "higher": "higher",
+    "lower": "lower",
+    "overall": "Overall mean",
+    "autoK": "chosen automatically",
+    "fixedK": "chosen manually",
+    "sampled": "The number of clusters was selected on a sample of rows."
   },
   "assistant": {
     "title": "Data assistant",

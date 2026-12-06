@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 //import LanguageSwitcher from "../components/layout/LanguageSwitcher";
 import { register } from "../services/auth";
 import { extractError } from "../lib/errors";
+import { useAuth } from "../hooks/useAuth";
 
 interface FormState {
   full_name: string;
@@ -17,7 +18,7 @@ interface FormState {
 export default function RegisterPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-
+  const { login } = useAuth();
   const [form, setForm] = useState<FormState>({
     full_name: "",
     email: "",
@@ -61,22 +62,25 @@ export default function RegisterPage() {
 
     setLoading(true);
 
-    try {
-      await register({
-        full_name: form.full_name.trim(),
-        email: form.email.trim().toLowerCase(),
-        password: form.password,
-      });
+    const email = form.email.trim().toLowerCase();
 
-      navigate("/login", {
-        replace: true,
-        state: { registered: true },
-      });
-    } catch (err) {
-      setError(extractError(err, t("auth.registerError")));
-    } finally {
-      setLoading(false);
-    }
+try {
+  await register({
+    full_name: form.full_name.trim(),
+    email,
+    password: form.password,
+  });
+
+  // Connexion automatique juste après l'inscription
+  const profile = await login(email, form.password);
+  navigate(profile.role === "admin" ? "/admin/users" : "/dashboard", {
+    replace: true,
+  });
+} catch (err) {
+  setError(extractError(err, t("auth.registerError")));
+} finally {
+  setLoading(false);
+}
   };
 
   return (
