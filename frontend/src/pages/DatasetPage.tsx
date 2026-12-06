@@ -41,6 +41,7 @@ const VALID_TABS = new Set<DatasetTab>([
   "quality",
   "charts",
   "cleaning",
+  "ml",
 ]);
 
 export default function DatasetPage() {
