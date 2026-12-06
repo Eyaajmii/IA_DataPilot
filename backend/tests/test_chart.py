@@ -23,7 +23,6 @@ def test_all_types():
     assert _b(type="bar", x="ville", y="salaire", aggregation="mean")["data"]
     assert _b(type="line", x="date", y="salaire", aggregation="sum", frequency="week")["data"]
     assert _b(type="scatter", x="age", y="salaire")["points"]
-    assert _b(type="box", x="age")["box"]["median"] == 34.5
     assert _b(type="correlation")["correlation"]["columns"] == ["age", "salaire"]
     assert _b(type="missing")["data"]
 

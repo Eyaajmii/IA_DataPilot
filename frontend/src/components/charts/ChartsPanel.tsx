@@ -14,12 +14,12 @@ interface Props {
   columns: ColumnInfo[];
 }
 
-const NEEDS_X: ChartType[] = ["histogram", "bar", "pie", "line", "scatter", "box"];
+const NEEDS_X: ChartType[] = ["histogram", "bar", "pie", "line", "scatter"];
 const NEEDS_Y: ChartType[] = ["scatter"];
 const OPTIONAL_Y: ChartType[] = ["bar", "pie", "line"];
 
 function xPool(type: ChartType, cols: ColumnInfo[]): ColumnInfo[] {
-  if (type === "histogram" || type === "box" || type === "scatter")
+  if (type === "histogram" || type === "scatter")
     return cols.filter((c) => c.kind === "numeric");
   if (type === "line") return cols.filter((c) => c.kind === "temporal");
   return cols.filter((c) => c.kind !== "text");
@@ -40,7 +40,7 @@ function suggest(cols: ColumnInfo[]): ChartRequest[] {
       y: num[0]?.name, aggregation: num[0] ? "sum" : "count",
     });
   if (num.length >= 2) out.push({ ...base, type: "scatter", x: num[0].name, y: num[1].name });
-  if (num[0]) out.push({ ...base, type: "box", x: num[0].name });
+  if (num[0]) out.push({ ...base, x: num[0].name });
   if (num.length >= 2) out.push({ ...base, type: "correlation" });
   if (cols.some((c) => c.missing > 0)) out.push({ ...base, type: "missing" });
   return out;

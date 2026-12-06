@@ -2,7 +2,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
-ChartType = Literal["histogram", "bar", "pie", "line", "scatter", "box", "correlation", "missing"]
+ChartType = Literal["histogram", "bar", "pie", "line", "scatter", "correlation", "missing"]
 
 
 class ChartRequest(BaseModel):
@@ -19,5 +19,4 @@ class ChartResponse(BaseModel):
     type: ChartType
     data: list[dict[str, Any]] = []        # [{label, value}]
     points: list[dict[str, float]] = []    # scatter [{x, y}]
-    box: dict[str, Any] | None = None
     correlation: dict[str, Any] | None = None

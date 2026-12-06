@@ -89,21 +89,6 @@ def _scatter(df, req):
         frame = frame.sample(MAX_POINTS, random_state=0)
     return {"points": [{"x": _f(a), "y": _f(b)} for a, b in zip(frame["x"], frame["y"])]}
 
-
-def _box(df, req):
-    v = _num(df, req.x)
-    q1, q3 = v.quantile(0.25), v.quantile(0.75)
-    iqr = q3 - q1
-    low, high = q1 - 1.5 * iqr, q3 + 1.5 * iqr
-    inside = v[(v >= low) & (v <= high)]
-    outliers = v[(v < low) | (v > high)]
-    return {"box": {
-        "min": _f(inside.min()), "q1": _f(q1), "median": _f(v.median()),
-        "mean": _f(v.mean()), "q3": _f(q3), "max": _f(inside.max()),
-        "outliers": [_f(o) for o in outliers.head(20)],
-    }}
-
-
 def _correlation(df, kinds):
     cols = [c for c in numeric_columns(df, kinds) if df[c].nunique(dropna=True) > 1][:20]
     if len(cols) < 2:
@@ -129,7 +114,6 @@ def build_chart(df: pd.DataFrame, req, column_types: list[dict]) -> dict:
         "pie": lambda: _bar(df, req),
         "line": lambda: _line(df, req),
         "scatter": lambda: _scatter(df, req),
-        "box": lambda: _box(df, req),
         "correlation": lambda: _correlation(df, kinds),
         "missing": lambda: _missing(df),
     }

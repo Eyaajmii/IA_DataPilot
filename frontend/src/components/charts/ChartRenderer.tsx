@@ -5,7 +5,6 @@ import {
 } from "recharts";
 import type { ChartRequest, ChartResult } from "../../lib/charts";
 import CorrelationMatrix from "../quality/CorrelationMatrix";
-import BoxPlot from "./BoxPlot";
 
 const COLORS = ["#4f46e5", "#0ea5e9", "#10b981", "#f59e0b", "#ef4444",
   "#8b5cf6", "#14b8a6", "#f97316", "#64748b", "#ec4899"];
@@ -25,9 +24,6 @@ export default function ChartRenderer({ result, request }: Props) {
   const empty = <p className="muted">{t("charts.noData")}</p>;
 
   switch (result.type) {
-    case "box":
-      return result.box ? <BoxPlot box={result.box} /> : empty;
-
     case "correlation":
       return result.correlation ? <CorrelationMatrix data={result.correlation} /> : empty;
 

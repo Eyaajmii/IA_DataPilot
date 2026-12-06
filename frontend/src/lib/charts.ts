@@ -1,10 +1,10 @@
 export type ChartType =
-  | "histogram" | "bar" | "pie" | "line" | "scatter" | "box" | "correlation" | "missing";
+  | "histogram" | "bar" | "pie" | "line" | "scatter" |"correlation" | "missing";
 export type Aggregation = "count" | "sum" | "mean" | "median" | "min" | "max";
 export type Frequency = "day" | "week" | "month";
 
 export const CHART_TYPES: ChartType[] = [
-  "histogram", "bar", "pie", "line", "scatter", "box", "correlation", "missing",
+  "histogram", "bar", "pie", "line", "scatter", "correlation", "missing",
 ];
 export const AGGREGATIONS: Aggregation[] = ["count", "sum", "mean", "median", "min", "max"];
 export const FREQUENCIES: Frequency[] = ["day", "week", "month"];
@@ -19,16 +19,12 @@ export interface ChartRequest {
   frequency: Frequency;
 }
 
-export interface BoxStats {
-  min: number; q1: number; median: number; mean: number; q3: number; max: number;
-  outliers: number[];
-}
+
 
 export interface ChartResult {
   type: ChartType;
   data: { label: string; value: number }[];
   points: { x: number; y: number }[];
-  box: BoxStats | null;
   correlation: {
     columns: string[];
     matrix: (number | null)[][];
