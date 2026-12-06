@@ -9,7 +9,7 @@ import Loader from "../components/common/Loader";
 
 import QualityReport from "../components/quality/QualityReport";
 import CleaningPanel from "../components/cleaning/CleaningPanel";
-//import ChangeLog from "../components/cleaning/ChangeLog";
+import ChangeLog from "../components/cleaning/ChangeLog";
 
 import { extractError, isNotFound } from "../lib/errors";
 import { formatDate, formatNumber, formatBytes } from "../lib/format";
@@ -19,8 +19,9 @@ import type { CleaningLog } from "../lib/cleaning";
 import { getDataset, previewDataset } from "../services/datasets";
 import { getCleaningLog } from "../services/cleaning";
 import OverviewTab from "../components/dataset/AprecuTab";
+import ChartsPanel from "../components/charts/ChartsPanel";
 
-type DatasetTab = "overview" | "quality" | "cleaning";
+type DatasetTab = "overview" | "quality" |"charts"| "cleaning";
 
 const TABS: {
   key: DatasetTab;
@@ -29,12 +30,14 @@ const TABS: {
 }[] = [
   { key: "overview", label: "Aperçu", icon: "database" },
   { key: "quality", label: "Qualité", icon: "shield" },
+  { key: "charts", label: "Graphiques", icon: "barChart" },
   { key: "cleaning", label: "Nettoyage", icon: "cleaning" },
 ];
 
 const VALID_TABS = new Set<DatasetTab>([
   "overview",
   "quality",
+  "charts",
   "cleaning",
 ]);
 
@@ -45,7 +48,8 @@ export default function DatasetPage() {
 
   const [dataset, setDataset] = useState<Dataset | null>(null);
   const [preview, setPreview] = useState<DatasetPreview | null>(null);
-  const [, setLog] = useState<CleaningLog[]>([]);
+  const [log, setLog] = useState<CleaningLog[]>([]);
+  const [version, setVersion] = useState(0);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -86,6 +90,7 @@ export default function DatasetPage() {
 
       setDataset(data);
       setPreview(previewData);
+      setVersion((v) => v + 1);
 
       // Le journal est chargé indépendamment
       try {
@@ -241,10 +246,18 @@ export default function DatasetPage() {
       <QualityReport datasetId={dataset.id} />
     </div>
   )}
-
+  {tab === "charts" && (
+          <div className="dataset-tab-content">
+            <ChartsPanel
+              key={version}
+              datasetId={dataset.id}
+              columns={dataset.column_types}
+            />
+          </div>
+        )}
   {/* ONGLET NETTOYAGE */}
   
-{tab === "cleaning" && (
+  {tab === "cleaning" && (
   <div className="dataset-tab-content tab-stack">
     <CleaningPanel
       datasetId={dataset.id}
@@ -252,12 +265,12 @@ export default function DatasetPage() {
       onChanged={load}
     />
 
-    {/*<ChangeLog entries={log} />*/}
+    <ChangeLog entries={log} />
   </div>
-)}
+  )}
 
 
+  </div>
 </div>
-    </div>
   );
 }

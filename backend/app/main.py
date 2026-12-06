@@ -6,6 +6,7 @@ from app.api.routes import auth
 from app.api.routes import datasets
 from app.api.routes import profiling
 from app.api.routes import cleaning
+from app.api.routes import visualizations
 
 app = FastAPI(title=settings.APP_NAME)
 
@@ -31,3 +32,4 @@ app.include_router(auth.router, tags=["Auth"])
 app.include_router(datasets.router)
 app.include_router(profiling.router)
 app.include_router(cleaning.router)
+app.include_router(visualizations.router)
