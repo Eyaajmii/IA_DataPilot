@@ -7,6 +7,7 @@ from app.api.routes import datasets
 from app.api.routes import profiling
 from app.api.routes import cleaning
 from app.api.routes import visualizations
+from app.api.routes import ml
 
 app = FastAPI(title=settings.APP_NAME)
 
@@ -33,3 +34,4 @@ app.include_router(datasets.router)
 app.include_router(profiling.router)
 app.include_router(cleaning.router)
 app.include_router(visualizations.router)
+app.include_router(ml.router)

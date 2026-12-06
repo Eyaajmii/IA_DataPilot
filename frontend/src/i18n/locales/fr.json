@@ -570,7 +570,24 @@
     "viewResult": "Voir le résultat",
     "scale": "Normaliser les variables",
     "finished": "Analyse terminée.",
-    "analysisDeleted": "Analyse supprimée."
+    "analysisDeleted": "Analyse supprimée.",
+    "rows": "Lignes analysées",
+    "quality": {
+      "strong": "Structure forte",
+      "reasonable": "Structure raisonnable",
+      "weak": "Structure faible",
+      "poor": "Groupes peu convaincants",
+      "n/a": "Non calculable"
+    },
+    "scoresTitle": "Score de silhouette selon le nombre de groupes",
+    "sizesTitle": "Taille des groupes",
+    "distinctive": "Particularités",
+    "higher": "plus élevé",
+    "lower": "plus bas",
+    "overall": "Moyenne globale",
+    "autoK": "choisi automatiquement",
+    "fixedK": "choisi manuellement",
+    "sampled": "Le nombre de groupes a été choisi sur un échantillon de lignes."
   },
   "assistant": {
     "title": "Assistant données",

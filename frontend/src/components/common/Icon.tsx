@@ -26,7 +26,8 @@ export type IconName =
   | "refresh"
   |"table"
   | "broom"
-  |"barChart";
+  |"barChart"
+  |"brain";
 
 const paths: Record<IconName, ReactNode> = {
   dashboard: (
@@ -205,6 +206,16 @@ const paths: Record<IconName, ReactNode> = {
       <rect x="7" y="12" width="3" height="6" rx="0.5" />
       <rect x="12" y="8" width="3" height="10" rx="0.5" />
       <rect x="17" y="5" width="3" height="13" rx="0.5" />
+    </>
+  ),
+  brain: (
+    <>
+      <path d="M12 5a3 3 0 0 0-5.9-.7A3.5 3.5 0 0 0 4 10a3.5 3.5 0 0 0 .5 6.6A3 3 0 0 0 10 18a2 2 0 0 0 2-2V5Z" />
+      <path d="M12 5a3 3 0 0 1 5.9-.7A3.5 3.5 0 0 1 20 10a3.5 3.5 0 0 1-.5 6.6A3 3 0 0 1 14 18a2 2 0 0 1-2-2V5Z" />
+      <path d="M9 10h1" />
+      <path d="M14 10h1" />
+      <path d="M9 14h1" />
+      <path d="M14 14h1" />
     </>
   ),
 };

@@ -90,8 +90,6 @@ export default function ChartsPanel({ datasetId, columns }: Props) {
     <>
       <h2>{t("charts.title")}</h2>
       <p className="muted">{t("charts.subtitle")}</p>
-
-      <h3>{t("charts.configure")}</h3>
       <div className="chart-config">
         <label className="field">
           <span>{t("charts.type")}</span>

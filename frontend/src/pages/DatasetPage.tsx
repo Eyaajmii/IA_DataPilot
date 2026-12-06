@@ -20,8 +20,9 @@ import { getDataset, previewDataset } from "../services/datasets";
 import { getCleaningLog } from "../services/cleaning";
 import OverviewTab from "../components/dataset/AprecuTab";
 import ChartsPanel from "../components/charts/ChartsPanel";
+import ClusteringPanel from "../components/ml/ClusteringPanel";
 
-type DatasetTab = "overview" | "quality" |"charts"| "cleaning";
+type DatasetTab = "overview" | "quality" |"charts"| "cleaning"| "ml";
 
 const TABS: {
   key: DatasetTab;
@@ -32,6 +33,7 @@ const TABS: {
   { key: "quality", label: "Qualité", icon: "shield" },
   { key: "charts", label: "Graphiques", icon: "barChart" },
   { key: "cleaning", label: "Nettoyage", icon: "cleaning" },
+  { key: "ml", label: "Analyse ML", icon: "brain" },
 ];
 
 const VALID_TABS = new Set<DatasetTab>([
@@ -268,8 +270,11 @@ export default function DatasetPage() {
     <ChangeLog entries={log} />
   </div>
   )}
-
-
+  {tab === "ml" && (
+    <div className="dataset-tab-content">
+      <ClusteringPanel key={version} datasetId={dataset.id} columns={dataset.column_types} />
+    </div>
+  )}
   </div>
 </div>
   );
