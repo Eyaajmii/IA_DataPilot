@@ -2,9 +2,10 @@ import uuid
 from datetime import datetime, timezone
 
 from sqlalchemy import JSON, DateTime, ForeignKey, Integer, String, Uuid
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
+from app.models.dataset import Dataset
 
 
 class CleaningLog(Base):
@@ -23,3 +24,4 @@ class CleaningLog(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
     )
+    dataset: Mapped["Dataset"] = relationship(back_populates="cleaning_logs")

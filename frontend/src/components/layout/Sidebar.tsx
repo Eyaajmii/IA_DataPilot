@@ -38,9 +38,7 @@ export default function Sidebar({ open, onNavigate }: Props) {
   return (
     <aside className={`sidebar ${open ? "sidebar-open" : ""}`}>
       <div className="sidebar-brand">
-        <span className="brand-mark">
-          <Icon name="spark" size={22} />
-        </span>
+        
         <span className="brand-text">
           <strong>AI DataPilot</strong>
           <small>{t("app.tagline")}</small>

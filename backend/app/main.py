@@ -6,12 +6,18 @@ from app.api.routes import auth
 from app.api.routes import datasets
 from app.api.routes import profiling
 from app.api.routes import cleaning
+from app.api.routes import visualizations
+from app.api.routes import ml
 
 app = FastAPI(title=settings.APP_NAME)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.FRONTEND_URL],
+    allow_origins=[
+        "http://localhost:5173",
+        "https://ia-data-pilot.vercel.app",
+        "https://ia-data-pilot-mtg40gaxt-eya1.vercel.app",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -27,3 +33,5 @@ app.include_router(auth.router, tags=["Auth"])
 app.include_router(datasets.router)
 app.include_router(profiling.router)
 app.include_router(cleaning.router)
+app.include_router(visualizations.router)
+app.include_router(ml.router)

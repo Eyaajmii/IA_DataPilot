@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import { useAuth } from "../../hooks/useAuth";
 import Icon from "../common/Icon";
-import LanguageSwitcher from "./LanguageSwitcher";
+//import LanguageSwitcher from "./LanguageSwitcher";
 
 interface Props {
   onMenu: () => void;

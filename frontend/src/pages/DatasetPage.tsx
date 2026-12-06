@@ -19,8 +19,10 @@ import type { CleaningLog } from "../lib/cleaning";
 import { getDataset, previewDataset } from "../services/datasets";
 import { getCleaningLog } from "../services/cleaning";
 import OverviewTab from "../components/dataset/AprecuTab";
+import ChartsPanel from "../components/charts/ChartsPanel";
+import ClusteringPanel from "../components/ml/ClusteringPanel";
 
-type DatasetTab = "overview" | "quality" | "cleaning";
+type DatasetTab = "overview" | "quality" |"charts"| "cleaning"| "ml";
 
 const TABS: {
   key: DatasetTab;
@@ -29,13 +31,17 @@ const TABS: {
 }[] = [
   { key: "overview", label: "Aperçu", icon: "database" },
   { key: "quality", label: "Qualité", icon: "shield" },
+  { key: "charts", label: "Graphiques", icon: "barChart" },
   { key: "cleaning", label: "Nettoyage", icon: "cleaning" },
+  { key: "ml", label: "Analyse ML", icon: "brain" },
 ];
 
 const VALID_TABS = new Set<DatasetTab>([
   "overview",
   "quality",
+  "charts",
   "cleaning",
+  "ml",
 ]);
 
 export default function DatasetPage() {
@@ -46,6 +52,7 @@ export default function DatasetPage() {
   const [dataset, setDataset] = useState<Dataset | null>(null);
   const [preview, setPreview] = useState<DatasetPreview | null>(null);
   const [log, setLog] = useState<CleaningLog[]>([]);
+  const [version, setVersion] = useState(0);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -86,6 +93,7 @@ export default function DatasetPage() {
 
       setDataset(data);
       setPreview(previewData);
+      setVersion((v) => v + 1);
 
       // Le journal est chargé indépendamment
       try {
@@ -241,10 +249,18 @@ export default function DatasetPage() {
       <QualityReport datasetId={dataset.id} />
     </div>
   )}
-
+  {tab === "charts" && (
+          <div className="dataset-tab-content">
+            <ChartsPanel
+              key={version}
+              datasetId={dataset.id}
+              columns={dataset.column_types}
+            />
+          </div>
+        )}
   {/* ONGLET NETTOYAGE */}
   
-{tab === "cleaning" && (
+  {tab === "cleaning" && (
   <div className="dataset-tab-content tab-stack">
     <CleaningPanel
       datasetId={dataset.id}
@@ -254,10 +270,13 @@ export default function DatasetPage() {
 
     <ChangeLog entries={log} />
   </div>
-)}
-
-
-</div>
+  )}
+  {tab === "ml" && (
+    <div className="dataset-tab-content">
+      <ClusteringPanel key={version} datasetId={dataset.id} columns={dataset.column_types} />
     </div>
+  )}
+  </div>
+</div>
   );
 }
