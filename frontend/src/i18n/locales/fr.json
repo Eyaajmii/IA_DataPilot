@@ -587,7 +587,12 @@
     "overall": "Moyenne globale",
     "autoK": "choisi automatiquement",
     "fixedK": "choisi manuellement",
-    "sampled": "Le nombre de groupes a été choisi sur un échantillon de lignes."
+    "sampled": "Le nombre de groupes a été choisi sur un échantillon de lignes.",
+    "radarTitle": "Profil des groupes (écart à la moyenne globale)",
+    "pcaHint": "Chaque point est une ligne projetée en 2D ; les groupes proches se chevauchent peu.",
+    "mostUnusual": "Variables les plus atypiques",
+    "anomalyBanner": "{{n}} lignes atypiques sur {{total}} ({{pct}} %)",
+    "noAnomalies": "Aucune anomalie détectée avec ces paramètres."
   },
   "assistant": {
     "title": "Assistant données",

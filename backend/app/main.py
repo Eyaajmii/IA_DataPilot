@@ -1,4 +1,5 @@
-from fastapi import FastAPI
+from fastapi import FastAPI,Request
+from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
@@ -10,14 +11,14 @@ from app.api.routes import visualizations
 from app.api.routes import ml
 
 app = FastAPI(title=settings.APP_NAME)
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[
+origins=[
         "http://localhost:5173",
         "https://ia-data-pilot.vercel.app",
         "https://ia-data-pilot-mtg40gaxt-eya1.vercel.app",
-    ],
+]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -28,6 +29,12 @@ app.add_middleware(
 def health():
     return {"status": "ok"}
 
+@app.exception_handler(FileNotFoundError)
+async def file_missing(request: Request, exc: FileNotFoundError):
+    return JSONResponse(
+        status_code=410,
+        content={"detail": "Fichier introuvable : réimportez ce jeu de données."},
+    )
 
 app.include_router(auth.router, tags=["Auth"])
 app.include_router(datasets.router)

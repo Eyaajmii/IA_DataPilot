@@ -25,8 +25,11 @@ class LocalStorage(StorageBackend):
         path.write_bytes(content)
 
     def read(self, key: str) -> bytes:
-        return self._path(key).read_bytes()
-
+        try:
+            return self._path(key).read_bytes()
+        except FileNotFoundError:
+            raise FileNotFoundError(key) from None
+    
     def delete_prefix(self, prefix: str) -> None:
         shutil.rmtree(self._path(prefix), ignore_errors=True)
 
