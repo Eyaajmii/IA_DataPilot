@@ -588,7 +588,12 @@
     "overall": "Overall mean",
     "autoK": "chosen automatically",
     "fixedK": "chosen manually",
-    "sampled": "The number of clusters was selected on a sample of rows."
+    "sampled": "The number of clusters was selected on a sample of rows.",
+    "radarTitle": "Group profiles (deviation from overall mean)",
+    "pcaHint": "Each point is a row projected in 2D; well-separated groups overlap little.",
+    "mostUnusual": "Most unusual variables",
+    "anomalyBanner": "{{n}} anomalous rows out of {{total}} ({{pct}} %)",
+    "noAnomalies": "No anomaly detected with these settings."
   },
   "assistant": {
     "title": "Data assistant",

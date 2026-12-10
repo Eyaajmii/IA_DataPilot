@@ -6,6 +6,7 @@ from pandas.api.types import is_bool_dtype, is_numeric_dtype
 from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
 from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
 
 SELECTION_SAMPLE = 20_000
 SILHOUETTE_SAMPLE = 5_000
@@ -105,9 +106,19 @@ def run_clustering(df, column_types, columns, k: int | None, k_max: int):
             "size": int(sizes[c]),
             "pct": _f(sizes[c] / n * 100, 1),
             "means": {col: _f(means.loc[c, col]) for col in filled.columns},
+            "z": {col: _f(z[col], 2) for col in filled.columns},
             "distinctive": [{"column": col, "z": _f(z[col], 2)} for col in top],
         })
-
+    pca = PCA(n_components=2, random_state=42).fit(X)
+    sel = rng.choice(n, size=min(n, 1500), replace=False)
+    proj = pca.transform(X[sel])
+    pca_info = {
+        "explained": [_f(v, 4) for v in pca.explained_variance_ratio_],
+        "points": [
+            {"x": _f(proj[i, 0], 3), "y": _f(proj[i, 1], 3), "cluster": int(labels[sel[i]])}
+            for i in range(len(sel))
+        ],
+    }
     result = {
         "columns": list(filled.columns),
         "n_rows": int(n),
@@ -119,5 +130,6 @@ def run_clustering(df, column_types, columns, k: int | None, k_max: int):
         "global_means": {col: _f(global_mean[col]) for col in filled.columns},
         "clusters": clusters,
         "sampled_for_selection": bool(n > SELECTION_SAMPLE),
+        "pca": pca_info,
     }
     return result, labels
