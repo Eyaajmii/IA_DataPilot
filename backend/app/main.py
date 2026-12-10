@@ -10,14 +10,14 @@ from app.api.routes import visualizations
 from app.api.routes import ml
 
 app = FastAPI(title=settings.APP_NAME)
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[
+origins=[
         "http://localhost:5173",
         "https://ia-data-pilot.vercel.app",
         "https://ia-data-pilot-mtg40gaxt-eya1.vercel.app",
-    ],
+]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
