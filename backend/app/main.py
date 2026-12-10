@@ -1,4 +1,5 @@
-from fastapi import FastAPI
+from fastapi import FastAPI,Request
+from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
@@ -28,6 +29,12 @@ app.add_middleware(
 def health():
     return {"status": "ok"}
 
+@app.exception_handler(FileNotFoundError)
+async def file_missing(request: Request, exc: FileNotFoundError):
+    return JSONResponse(
+        status_code=410,
+        content={"detail": "Fichier introuvable : réimportez ce jeu de données."},
+    )
 
 app.include_router(auth.router, tags=["Auth"])
 app.include_router(datasets.router)

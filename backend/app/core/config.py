@@ -17,8 +17,14 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
 
     # Stockage
-    STORAGE_BACKEND: str = "local"
-    STORAGE_DIR: str = "./storage"
+    #STORAGE_BACKEND: str = "local"
+    #STORAGE_DIR: str = "./storage"
+    # Neon Object Storage (S3 compatible)
+    AWS_ENDPOINT_URL_S3: str | None = None
+    AWS_ACCESS_KEY_ID: str | None = None
+    AWS_SECRET_ACCESS_KEY: str | None = None
+    AWS_REGION: str = "us-east-2"
+    S3_BUCKET: str | None = None
 
     # Limites d'import
     MAX_FILE_SIZE_MB: int = 20

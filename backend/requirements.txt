@@ -70,3 +70,4 @@ webencodings==0.6.1
 websockets==17.4
 zopfli==0.4.3
 xlrd==2.0.2
+boto3>=1.35,<2
