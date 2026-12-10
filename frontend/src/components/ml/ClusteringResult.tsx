@@ -30,7 +30,53 @@ export default function ClusteringResult({ result }: { result: Result }) {
         </p>
       </div>
       {result.sampled_for_selection && <p className="muted">{t("ml.sampled")}</p>}
-
+      <div className="chart-frame">
+        <div className="chart-frame-head"><h3>{t("ml.clusterMeans")}</h3></div>
+        <div className="chart-frame-body">
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>{t("ml.cluster")}</th>
+                  <th>{t("ml.size")}</th>
+                  {result.columns.map((c) => <th key={c}>{c}</th>)}
+                  <th>{t("ml.distinctive")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><em>{t("ml.overall")}</em></td>
+                  <td>{nf.format(result.n_rows)}</td>
+                  {result.columns.map((c) => (
+                    <td key={c}>{nf.format(result.global_means[c] ?? 0)}</td>
+                  ))}
+                  <td>—</td>
+                </tr>
+                {result.clusters.map((c) => (
+                  <tr key={c.cluster}>
+                    <td>
+                      <span className="cluster-dot"
+                        style={{ background: CLUSTER_COLORS[c.cluster % CLUSTER_COLORS.length] }} />
+                      {c.cluster + 1}
+                    </td>
+                    <td>{nf.format(c.size)} ({c.pct} %)</td>
+                    {result.columns.map((col) => (
+                      <td key={col}>{nf.format(c.means[col] ?? 0)}</td>
+                    ))}
+                    <td>
+                      {c.distinctive.map((d) => (
+                        <span key={d.column} className="chip">
+                          {d.column} {(d.z ?? 0) >= 0 ? t("ml.higher") : t("ml.lower")}
+                        </span>
+                      ))}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
       <div className="chart-grid">
         {result.pca && <PcaScatter pca={result.pca} k={result.k} />}
         {result.clusters.every((c) => c.z) && <ClusterRadar result={result} />}
@@ -84,53 +130,7 @@ export default function ClusteringResult({ result }: { result: Result }) {
         )}
       </div>
 
-      <div className="chart-frame">
-        <div className="chart-frame-head"><h3>{t("ml.clusterMeans")}</h3></div>
-        <div className="chart-frame-body">
-          <div className="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>{t("ml.cluster")}</th>
-                  <th>{t("ml.size")}</th>
-                  {result.columns.map((c) => <th key={c}>{c}</th>)}
-                  <th>{t("ml.distinctive")}</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><em>{t("ml.overall")}</em></td>
-                  <td>{nf.format(result.n_rows)}</td>
-                  {result.columns.map((c) => (
-                    <td key={c}>{nf.format(result.global_means[c] ?? 0)}</td>
-                  ))}
-                  <td>—</td>
-                </tr>
-                {result.clusters.map((c) => (
-                  <tr key={c.cluster}>
-                    <td>
-                      <span className="cluster-dot"
-                        style={{ background: CLUSTER_COLORS[c.cluster % CLUSTER_COLORS.length] }} />
-                      {c.cluster + 1}
-                    </td>
-                    <td>{nf.format(c.size)} ({c.pct} %)</td>
-                    {result.columns.map((col) => (
-                      <td key={col}>{nf.format(c.means[col] ?? 0)}</td>
-                    ))}
-                    <td>
-                      {c.distinctive.map((d) => (
-                        <span key={d.column} className="chip">
-                          {d.column} {(d.z ?? 0) >= 0 ? t("ml.higher") : t("ml.lower")}
-                        </span>
-                      ))}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
+      
     </div>
   );
 }
