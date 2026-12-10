@@ -17,8 +17,8 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
 
     # Stockage
-    #STORAGE_BACKEND: str = "local"
-    #STORAGE_DIR: str = "./storage"
+    STORAGE_BACKEND: str = "local"
+    STORAGE_DIR: str = "./storage"
     # Neon Object Storage (S3 compatible)
     AWS_ENDPOINT_URL_S3: str | None = None
     AWS_ACCESS_KEY_ID: str | None = None
