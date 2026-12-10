@@ -22,3 +22,8 @@ class AnalysisRead(BaseModel):
     result: dict[str, Any] | None
     error: str | None
     created_at: datetime
+
+class AnomalyRequest(BaseModel):
+    columns: list[str] = Field(default_factory=list)  # vide = toutes les colonnes numériques
+    contamination: float = Field(default=0.05, ge=0.001, le=0.5)
+    n_estimators: int = Field(default=100, ge=50, le=300)

@@ -3,12 +3,11 @@ import {
   Bar, BarChart, CartesianGrid, Cell, Line, LineChart,
   ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from "recharts";
-import type { ClusteringResult as Result } from "../../lib/ml";
+import { CLUSTER_COLORS, type ClusteringResult as Result } from "../../lib/ml";
 
-export const CLUSTER_COLORS = [
-  "#4f46e5", "#0ea5e9", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6",
-  "#14b8a6", "#f97316", "#64748b", "#ec4899", "#84cc16", "#06b6d4",
-];
+import ClusterRadar from "./ClusterRadar";
+import PcaScatter from "./PcaScatter";
+
 
 export default function ClusteringResult({ result }: { result: Result }) {
   const { t, i18n } = useTranslation();
@@ -33,6 +32,8 @@ export default function ClusteringResult({ result }: { result: Result }) {
       {result.sampled_for_selection && <p className="muted">{t("ml.sampled")}</p>}
 
       <div className="chart-grid">
+        {result.pca && <PcaScatter pca={result.pca} k={result.k} />}
+        {result.clusters.every((c) => c.z) && <ClusterRadar result={result} />}
         <div className="chart-frame">
           <div className="chart-frame-head"><h3>{t("ml.results")}</h3></div>
           <div className="chart-frame-body">

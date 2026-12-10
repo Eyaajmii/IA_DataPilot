@@ -12,6 +12,9 @@ from app.models.analysis import Analysis
 from app.schemas.analysis import AnalysisRead, ClusteringRequest
 from app.tasks.ml_tasks import run_clustering_task
 
+from app.schemas.analysis import AnomalyRequest
+from app.tasks.ml_tasks import run_anomaly_task
+
 router = APIRouter(prefix="/datasets", tags=["machine-learning"])
 DbSession = Annotated[Session, Depends(get_db)]
 
@@ -50,4 +53,19 @@ def get_analysis(dataset_id: uuid.UUID, analysis_id: uuid.UUID,
     analysis = db.get(Analysis, analysis_id)
     if analysis is None or analysis.dataset_id != dataset.id:
         raise HTTPException(status.HTTP_404_NOT_FOUND, detail="Analyse introuvable.")
+    return analysis
+
+@router.post("/{dataset_id}/anomalies", response_model=AnalysisRead,
+             status_code=status.HTTP_202_ACCEPTED,
+             summary="Lancer une détection d'anomalies (Isolation Forest)")
+def start_anomaly(dataset_id: uuid.UUID, payload: AnomalyRequest,
+                  background: BackgroundTasks, current_user: CurrentUser,
+                  db: DbSession) -> Analysis:
+    dataset = _get_owned_dataset(db, dataset_id, current_user.id)
+    analysis = Analysis(dataset_id=dataset.id, type="anomaly", status="running",
+                        params=payload.model_dump())
+    db.add(analysis)
+    db.commit()
+    db.refresh(analysis)
+    background.add_task(run_anomaly_task, analysis.id, current_user.id)
     return analysis

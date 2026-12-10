@@ -20,8 +20,8 @@ import { getDataset, previewDataset } from "../services/datasets";
 import { getCleaningLog } from "../services/cleaning";
 import OverviewTab from "../components/dataset/AprecuTab";
 import ChartsPanel from "../components/charts/ChartsPanel";
-import ClusteringPanel from "../components/ml/ClusteringPanel";
-
+//import ClusteringPanel from "../components/ml/ClusteringPanel";
+import MlPanel from "../components/ml/MlPanel";
 type DatasetTab = "overview" | "quality" |"charts"| "cleaning"| "ml";
 
 const TABS: {
@@ -273,7 +273,7 @@ export default function DatasetPage() {
   )}
   {tab === "ml" && (
     <div className="dataset-tab-content">
-      <ClusteringPanel key={version} datasetId={dataset.id} columns={dataset.column_types} />
+      <MlPanel key={version} datasetId={dataset.id} columns={dataset.column_types} />
     </div>
   )}
   </div>
