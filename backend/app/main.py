@@ -9,6 +9,7 @@ from app.api.routes import profiling
 from app.api.routes import cleaning
 from app.api.routes import visualizations
 from app.api.routes import ml
+from app.api.routes import assistant
 
 app = FastAPI(title=settings.APP_NAME)
 origins=[
@@ -42,3 +43,4 @@ app.include_router(profiling.router)
 app.include_router(cleaning.router)
 app.include_router(visualizations.router)
 app.include_router(ml.router)
+app.include_router(assistant.router)
