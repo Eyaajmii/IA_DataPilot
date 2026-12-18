@@ -19,7 +19,7 @@ export default function ChatMessage({ role, source, dir = "auto", children }: Pr
       </span>
       <div className="message-body" dir={dir}>
         <div className="message-meta">
-          <strong>{role === "user" ? t("assistant.you") : t("assistant.assistantName")}</strong>
+          <strong>{role === "user" ? t("assistant.you") : t("assistant.assistant")}</strong>
           {source && <span className={`badge source-${source}`}>{t(`assistant.source.${source}`)}</span>}
         </div>
         {children}

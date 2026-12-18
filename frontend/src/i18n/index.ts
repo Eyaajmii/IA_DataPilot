@@ -41,8 +41,6 @@ void i18n.use(initReactI18next).init({
   lng: initial,
   fallbackLng: "fr",
   interpolation: {
-    prefix: "{",
-    suffix: "}",
     escapeValue: false,
   },
   returnNull: false,
