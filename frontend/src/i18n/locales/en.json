@@ -607,6 +607,8 @@
     "llm": "Local model",
     "help": "Help",
     "history": "History",
+    "noHistory": "No question yet.",
+    "localModel": "Local Ollama model",
     "clear": "New conversation",
     "disclaimer": "Calculations run on your data; the model only chooses an allowed operation.",
     "welcome": "Hello! I can answer questions about this dataset with verified calculations. Try a suggestion below.",
@@ -618,11 +620,11 @@
     "totalRows": "Total rows",
     "newChat": "New conversation",
     "historyTitle": "Previous questions",
-    "deleteQuestion": "Delete question",
+    "delete": "Delete question",
     "deleteConfirm": "Delete this question from history?",
     "you": "You",
     "assistant": "Assistant",
-    "emptyHistory": "No question yet.",
+    "empty": "No question yet.",
     "suggestions": "Suggestions",
     "poweredBy": "Local Ollama model",
     "offline": "Local model unavailable — falling back to rules.",
@@ -643,7 +645,29 @@
     "exampleQuestion4": "Price trend by month",
     "exampleQuestion5": "Correlation between price and quantity",
     "exampleQuestion6": "How many rows are in the dataset?",
-    "suggestionTitle": "Suggestions for this dataset"
+    "suggestionTitle": "Suggestions for this dataset",
+    "interpreted": "Executed operation",
+    "showDetails": "Show calculation details",
+    "truncated": "Result truncated to the first rows.",
+    "resultRows": "{{n}} row(s)",
+    "op": {
+      "mean": "Average", "sum": "Sum", "min": "Minimum", "max": "Maximum", "median": "Median",
+      "count": "Count", "top_n": "Top", "trend": "Trend", "compare": "Comparison",
+      "distinct": "Distinct values", "correlation": "Correlation", "missing": "Missing values"
+    },
+    "ex": {
+      "count": "How many rows are there?",
+      "mean": "What is the average of the {{col}} column?",
+      "freq": "Most frequent values of {{col}}",
+      "trend": "Monthly trend of {{col}}",
+      "corr": "Correlation between {{a}} and {{b}}",
+      "missing": "How many missing values?"
+    },
+    "status": {
+      "unsupported": "I could not turn this question into a supported operation. Rephrase it using a column name (average, sum, top, trend, comparison…).",
+      "execution_error": "The question was understood but the calculation is not possible:",
+      "llm_unavailable": "The language model is unavailable. Check that Ollama is running."
+    }
   },
   "history": {
     "title": "History",

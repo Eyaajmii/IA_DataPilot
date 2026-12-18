@@ -3755,6 +3755,24 @@ tbody tr:hover td {
   padding: 6px 9px;
 }
 
+
+.assistant-chat, .assistant-history { padding: 20px; } /* inutile si .card a déjà du padding */
+.assistant-head-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.assistant-head h3, .assistant-history h3 { margin: 0; font-size: 1.1rem; }
+.assistant-head p { margin: 2px 0 0; }
+.assistant-history .badge { margin-inline-start: auto; }
+
+.q-delete { border: 0; background: transparent; color: #dc2626; padding: 6px; border-radius: 6px; cursor: pointer; flex: none; }
+.q-delete:hover { background: #fef2f2; }
+
+.message-details { margin-top: 8px; font-size: 0.78rem; }
+.message-details summary { cursor: pointer; color: var(--primary-dark); }
+.message-details pre { margin: 6px 0 0; padding: 8px; background: #f1f5f9; border-radius: 8px; overflow-x: auto; }
+
+@media (max-width: 900px) {
+  .assistant-layout { grid-template-columns: 1fr; }
+  .assistant-chat, .assistant-history { max-height: none; }
+}
 /* ============================================================
    History
    ============================================================ */

@@ -606,6 +606,7 @@
     "llm": "Modèle local",
     "help": "Aide",
     "history": "Historique",
+    "noHistory": "Aucune question pour le moment.",
     "clear": "Nouvelle conversation",
     "disclaimer": "Les calculs sont exécutés sur vos données ; le modèle ne fait que choisir une opération autorisée.",
     "welcome": "Bonjour ! Je peux répondre à vos questions sur ce jeu de données avec des calculs vérifiés. Essayez une suggestion ci-dessous.",
@@ -617,11 +618,11 @@
     "totalRows": "Lignes au total",
     "newChat": "Nouvelle conversation",
     "historyTitle": "Questions précédentes",
-    "deleteQuestion": "Supprimer la question",
+    "delete": "Supprimer la question",
     "deleteConfirm": "Supprimer cette question de l'historique ?",
     "you": "Vous",
     "assistant": "Assistant",
-    "emptyHistory": "Aucune question pour le moment.",
+    "empty": "Aucune question pour le moment.",
     "suggestions": "Suggestions",
     "poweredBy": "Modèle local Ollama",
     "offline": "Modèle local indisponible — repli par règles.",
@@ -642,7 +643,30 @@
     "exampleQuestion4": "Évolution du prix par mois",
     "exampleQuestion5": "Corrélation entre prix et quantité",
     "exampleQuestion6": "Combien de lignes contient le jeu ?",
-    "suggestionTitle": "Suggestions pour ce jeu"
+    "suggestionTitle": "Suggestions pour ce jeu",
+    "interpreted": "Opération exécutée",
+    "showDetails": "Voir le détail du calcul",
+    "truncated": "Résultat tronqué aux premières lignes.",
+    "resultRows": "{{n}} ligne(s)",
+    "localModel": "Modèle local Ollama",
+    "op": {
+      "mean": "Moyenne", "sum": "Somme", "min": "Minimum", "max": "Maximum", "median": "Médiane",
+      "count": "Comptage", "top_n": "Top", "trend": "Évolution", "compare": "Comparaison",
+      "distinct": "Valeurs distinctes", "correlation": "Corrélation", "missing": "Valeurs manquantes"
+    },
+    "ex": {
+      "count": "Quel est le nombre de lignes ?",
+      "mean": "Quelle est la moyenne de la colonne {{col}} ?",
+      "freq": "Valeurs les plus fréquentes de {{col}}",
+      "trend": "Évolution de {{col}} par mois",
+      "corr": "Corrélation entre {{a}} et {{b}}",
+      "missing": "Combien de valeurs manquantes ?"
+    },
+    "status": {
+      "unsupported": "Je n'ai pas pu transformer cette question en opération prise en charge. Reformulez avec le nom d'une colonne (moyenne, somme, top, évolution, comparaison…).",
+      "execution_error": "La question a été comprise mais le calcul est impossible :",
+      "llm_unavailable": "Le modèle de langage est indisponible. Vérifiez qu'Ollama est lancé."
+    }
   },
   "history": {
     "title": "Historique",

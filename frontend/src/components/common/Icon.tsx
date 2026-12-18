@@ -27,7 +27,8 @@ export type IconName =
   |"table"
   | "broom"
   |"barChart"
-  |"brain";
+  |"brain"
+  |"assistant";
 
 const paths: Record<IconName, ReactNode> = {
   dashboard: (
@@ -216,6 +217,12 @@ const paths: Record<IconName, ReactNode> = {
       <path d="M14 10h1" />
       <path d="M9 14h1" />
       <path d="M14 14h1" />
+    </>
+  ),
+  assistant: (
+    <>
+      <path d="m22 2-7 20-4-9-9-4Z" />
+      <path d="M22 2 11 13" />
     </>
   ),
 };

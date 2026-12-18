@@ -5,7 +5,7 @@ import pandas as pd
 from pandas.api.types import is_bool_dtype, is_numeric_dtype
 
 from app.schemas.assistant import (
-    Aggregate, Compare, Count, Distinct, Filter, OperationResult, TopN, Trend,
+    Aggregate, Compare, Correlation, Count, Distinct, Filter, Missing, OperationResult, TopN, Trend,
 )
 
 MAX_ROWS = 50
@@ -153,11 +153,26 @@ def _distinct(df, spec: Distinct):
     s = df[_col(df, spec.column)].dropna().drop_duplicates()
     return _finish("distinct", pd.DataFrame({spec.column: s.astype(str).sort_values()}))
 
+def _correlation(df, spec: Correlation):
+    r = _numeric(df, spec.column).corr(_numeric(df, spec.column_b))
+    if pd.isna(r):
+        raise ExecutionError("Corrélation non calculable (données insuffisantes).")
+    label = f"corrélation ({spec.column} / {spec.column_b})"
+    return _finish("correlation", pd.DataFrame({label: [round(float(r), 4)]}))
+
+
+def _missing(df, spec: Missing):
+    if spec.column:
+        n = int(df[_col(df, spec.column)].isna().sum())
+        return _finish("missing", pd.DataFrame({f"missing({spec.column})": [n]}))
+    counts = df.isna().sum().sort_values(ascending=False)
+    return _finish("missing", pd.DataFrame(
+        {"column": counts.index.astype(str), "missing": counts.values}))
 
 # Dispatch fixe : type de l'opération -> fonction. Rien n'est construit dynamiquement.
 _DISPATCH = {
     Aggregate: _aggregate, Count: _count, TopN: _top_n,
-    Trend: _trend, Compare: _compare, Distinct: _distinct,
+    Trend: _trend, Compare: _compare, Distinct: _distinct,Correlation:_correlation,Missing:_missing,
 }
 
 

@@ -1,4 +1,6 @@
+import datetime
 from typing import Annotated, Any, Literal, Union
+from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -59,10 +61,17 @@ class Distinct(_Strict):
     operation: Literal["distinct"]
     column: str = Field(max_length=255)
 
+class Correlation(_Strict):
+    operation: Literal["correlation"]
+    column:str=Field(max_length=255)
+    column_b:str=Field(max_length=255)
+class Missing(_Strict):
+    operation: Literal["missing"]
+    column:str|None=Field(default=None,max_length=255)
 
 # Union discriminée par "operation" : une opération inconnue est rejetée
 AssistantOperation = Annotated[
-    Union[Aggregate, Count, TopN, Trend, Compare, Distinct],
+    Union[Aggregate, Count, TopN, Trend, Compare, Distinct, Correlation, Missing],
     Field(discriminator="operation"),
 ]
 
@@ -76,3 +85,22 @@ class OperationResult(BaseModel):
     columns: list[str]
     rows: list[list[Any]]
     truncated: bool = False
+
+#Questions
+class AskRequest(BaseModel):
+    question: str = Field(min_length=2, max_length=500)
+
+
+class QuestionRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
+    dataset_id: UUID
+    text: str
+    language: str
+    status: Literal["ok", "unsupported", "execution_error", "llm_unavailable"]
+    operation: dict[str, Any] | None
+    result: dict[str, Any] | None
+    answer: str | None
+    error: str | None
+    created_at: datetime

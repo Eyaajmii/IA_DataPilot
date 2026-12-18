@@ -22,7 +22,8 @@ import OverviewTab from "../components/dataset/AprecuTab";
 import ChartsPanel from "../components/charts/ChartsPanel";
 //import ClusteringPanel from "../components/ml/ClusteringPanel";
 import MlPanel from "../components/ml/MlPanel";
-type DatasetTab = "overview" | "quality" |"charts"| "cleaning"| "ml";
+import ChatBox from "../components/assistant/ChatBox";
+type DatasetTab = "overview" | "quality" |"charts"| "cleaning"| "ml" | "assistant";
 
 const TABS: {
   key: DatasetTab;
@@ -34,6 +35,7 @@ const TABS: {
   { key: "charts", label: "Graphiques", icon: "barChart" },
   { key: "cleaning", label: "Nettoyage", icon: "cleaning" },
   { key: "ml", label: "Analyse ML", icon: "brain" },
+  {key:"assistant", label:"Assistant", icon:"assistant"},
 ];
 
 const VALID_TABS = new Set<DatasetTab>([
@@ -42,6 +44,7 @@ const VALID_TABS = new Set<DatasetTab>([
   "charts",
   "cleaning",
   "ml",
+  "assistant",
 ]);
 
 export default function DatasetPage() {
@@ -276,6 +279,11 @@ export default function DatasetPage() {
       <MlPanel key={version} datasetId={dataset.id} columns={dataset.column_types} />
     </div>
   )}
+  {tab === "assistant" && (
+  <div className="dataset-tab-content">
+    <ChatBox datasetId={dataset.id} datasetName={dataset.name} columns={dataset.column_types} />
+  </div>
+)}
   </div>
 </div>
   );

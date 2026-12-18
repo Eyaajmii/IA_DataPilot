@@ -10,6 +10,7 @@ from app.db.base import Base
 if TYPE_CHECKING:
     from app.models.analysis import Analysis
     from app.models.cleaning_log import CleaningLog
+    from app.models.question import Question
 
 
 class Dataset(Base):
@@ -38,6 +39,11 @@ class Dataset(Base):
     )
 
     analyses: Mapped[list["Analysis"]] = relationship(
+        back_populates="dataset",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+    )
+    questions: Mapped[list["Question"]] = relationship(
         back_populates="dataset",
         cascade="all, delete-orphan",
         passive_deletes=True,

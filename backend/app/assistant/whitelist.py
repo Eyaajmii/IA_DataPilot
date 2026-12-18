@@ -7,7 +7,7 @@ from pydantic import TypeAdapter, ValidationError
 from app.schemas.assistant import AssistantOperation
 
 ALLOWED_OPERATIONS = ("mean", "sum", "min", "max", "median", "count",
-                      "top_n", "trend", "compare", "distinct")
+                      "top_n", "trend", "compare", "distinct","correlation", "missing")
 
 _adapter = TypeAdapter(AssistantOperation)
 _MAX_RAW = 4_000
